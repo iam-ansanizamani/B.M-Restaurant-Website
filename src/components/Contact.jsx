@@ -2,19 +2,14 @@ import React, { useState } from 'react';
 import { MapPin, Phone, Mail } from 'lucide-react';
 import { RESTAURANT_PHONE } from '../data';
 
-/**
- * Contact section with info and a form.
- */
 const Contact = () => {
   const [formSubmitted, setFormSubmitted] = useState(false);
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Handle form submission logic here
     setFormSubmitted(true);
     e.target.reset();
 
-    // Optional: Hide message after a few seconds
     setTimeout(() => {
       setFormSubmitted(false);
     }, 3000);
@@ -58,7 +53,7 @@ const Contact = () => {
           {/* Form */}
           <div className="col-md-6">
             <form onSubmit={handleSubmit} className="bg-dark p-4 p-md-5 rounded-3 shadow-lg border border-warning border-opacity-25 position-relative">
-              {/* Add success message */}
+              {/* success message */}
               {formSubmitted && (
                 <div className="position-absolute top-0 start-0 w-100 h-100 bg-dark bg-opacity-75 d-flex align-items-center justify-content-center rounded-3 z-index-2" style={{ backdropFilter: 'blur(2px)' }}>
                   <p className="text-warning fs-5 fw-semibold text-center p-4">Thank you! Your message has been sent.</p>
